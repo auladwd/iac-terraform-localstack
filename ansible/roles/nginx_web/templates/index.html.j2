@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IaC Node - {{ inventory_hostname }}</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 2rem 2.5rem;
+      max-width: 520px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    }
+    h1 { color: #38bdf8; margin-top: 0; font-size: 1.5rem; }
+    .badge {
+      display: inline-block;
+      background: #065f46;
+      color: #6ee7b7;
+      padding: 0.2rem 0.6rem;
+      border-radius: 9999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+    table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+    td { padding: 0.45rem 0; border-bottom: 1px solid #334155; font-size: 0.95rem; }
+    td:first-child { color: #94a3b8; width: 42%; }
+    code { color: #f8fafc; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <span class="badge">Provisioned by Terraform &amp; Ansible</span>
+    <h1>Node: {{ inventory_hostname }}</h1>
+    <p>Automated Nginx configuration deployed via Ansible role <code>nginx_web</code>.</p>
+    <table>
+      <tr><td>Environment</td><td><code>{{ app_environment }}</code></td></tr>
+      <tr><td>OS Distribution</td><td><code>{{ ansible_distribution }} {{ ansible_distribution_version }}</code></td></tr>
+      <tr><td>Architecture</td><td><code>{{ ansible_architecture }}</code></td></tr>
+      <tr><td>Internal IP</td><td><code>{{ ansible_default_ipv4.address | default('127.0.0.1') }}</code></td></tr>
+      <tr><td>Host Port</td><td><code>{{ http_port | default('80') }}</code></td></tr>
+    </table>
+  </div>
+</body>
+</html>

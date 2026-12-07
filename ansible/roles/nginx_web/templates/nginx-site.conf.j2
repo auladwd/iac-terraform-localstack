@@ -1,0 +1,25 @@
+server {
+    listen 80 default_server;
+    server_name _;
+
+    root {{ web_root }};
+    index index.html;
+
+    # Security headers
+    add_header X-Frame-Options "SAMEORIGIN" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header X-XSS-Protection "1; mode=block" always;
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+
+    server_tokens off;
+
+    location /health {
+        access_log off;
+        default_type application/json;
+        return 200 '{"status":"healthy","node":"{{ inventory_hostname }}","environment":"{{ app_environment }}"}';
+    }
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+}

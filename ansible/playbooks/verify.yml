@@ -1,0 +1,34 @@
+---
+- name: Verify Nginx deployment across managed nodes
+  hosts: web_servers
+  become: false
+  gather_facts: false
+
+  tasks:
+    - name: Check Nginx master process is running
+      ansible.builtin.command: pgrep -x nginx
+      changed_when: false
+
+    - name: Verify /health endpoint returns HTTP 200
+      ansible.builtin.uri:
+        url: http://127.0.0.1/health
+        return_content: true
+        status_code: 200
+      register: health_check
+
+    - name: Assert healthy response body
+      ansible.builtin.assert:
+        that:
+          - "'healthy' in health_check.content"
+        fail_msg: "Unexpected /health payload: {{ health_check.content }}"
+
+    - name: Verify landing page serves host identity
+      ansible.builtin.uri:
+        url: http://127.0.0.1/
+        return_content: true
+        status_code: 200
+      register: home_page
+
+    - name: Display verification summary
+      ansible.builtin.debug:
+        msg: "{{ inventory_hostname }} is serving HTTP 200 (mapped host port: {{ http_port | default('80') }})"

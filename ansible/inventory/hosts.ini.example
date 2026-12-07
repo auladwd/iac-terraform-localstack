@@ -1,0 +1,9 @@
+# Example inventory — overwritten automatically as hosts.ini by Terraform (terraform/docker-infra)
+[web_servers]
+web-01 ansible_host=127.0.0.1 ansible_port=2221 ansible_user=ansible http_port=8081
+web-02 ansible_host=127.0.0.1 ansible_port=2222 ansible_user=ansible http_port=8082
+
+[web_servers:vars]
+ansible_python_interpreter=/usr/bin/python3
+ansible_ssh_private_key_file={{ inventory_dir }}/../.ssh/id_ed25519
+ansible_ssh_common_args=-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null

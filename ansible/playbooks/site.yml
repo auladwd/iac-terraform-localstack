@@ -1,0 +1,13 @@
+---
+- name: Configure and harden web server nodes
+  hosts: web_servers
+  become: true
+  gather_facts: true
+
+  vars:
+    app_environment: "{{ env | default('dev') }}"
+    web_root: /var/www/devops-iac
+
+  roles:
+    - role: common
+    - role: nginx_web

@@ -1,0 +1,30 @@
+---
+- name: Update apt package cache
+  ansible.builtin.apt:
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Install baseline operational packages
+  ansible.builtin.apt:
+    name:
+      - curl
+      - vim
+      - htop
+      - jq
+      - net-tools
+    state: present
+
+- name: Ensure deploy application user exists
+  ansible.builtin.user:
+    name: deploy
+    shell: /bin/bash
+    create_home: true
+    state: present
+
+- name: Ensure application workspace directory exists
+  ansible.builtin.file:
+    path: /opt/devops-app
+    state: directory
+    owner: deploy
+    group: deploy
+    mode: "0755"

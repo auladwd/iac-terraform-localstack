@@ -1,0 +1,11 @@
+---
+- name: Reload Nginx
+  ansible.builtin.shell: |
+    nginx -t
+    if pgrep -x nginx >/dev/null 2>&1; then
+      service nginx reload
+    else
+      service nginx start
+    fi
+  args:
+    executable: /bin/bash
