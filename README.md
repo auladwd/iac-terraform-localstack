@@ -1,4 +1,4 @@
-# Project 05: Infrastructure as Code (Terraform + LocalStack) & Ansible
+# Infrastructure as Code (Terraform + LocalStack) & Ansible
 
 A zero-cloud-cost **Infrastructure as Code (IaC) & Configuration Management** project. Combines **modular Terraform** against **LocalStack** (AWS VPC, S3, IAM, SQS + DLQ, DynamoDB, Lambda, EC2) with **Terraform-provisioned Ubuntu nodes** dynamically wired into idempotent **Ansible** roles for host setup and Nginx delivery.
 
